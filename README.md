@@ -21,7 +21,17 @@ All data — hiring rounds, candidates, your API key — is stored locally in a 
 
 Prebuilt installers for macOS, Windows, and Linux are published on the [Releases page](../../releases).
 
-> Builds are currently unsigned. macOS/Windows may show an "unidentified developer" warning the first time you open the app — right-click → Open (macOS) or "More info → Run anyway" (Windows) to proceed.
+> **These builds are unsigned** (no Apple Developer / Windows code-signing certificate yet), so your OS will warn you before the first launch. This is expected — here's how to get past it:
+
+**macOS** — you'll see *"Applicant Screener" is damaged and can't be opened*. This isn't a real problem with the app; it's Gatekeeper reacting to the missing signature plus the quarantine flag your browser adds to downloads. Fix it by running this in Terminal (adjust the path if you installed it somewhere other than `/Applications`):
+
+```bash
+xattr -cr "/Applications/Applicant Screener.app"
+```
+
+Then open the app normally. You only need to do this once per install.
+
+**Windows** — you'll see a *"Windows protected your PC"* SmartScreen warning. Click **More info**, then **Run anyway**.
 
 ### Build from source
 
